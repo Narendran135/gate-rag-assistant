@@ -1,0 +1,8 @@
+.venv/
+data/documents/*
+!data/documents/.gitkeep
+vectorstore/
+.env
+temp/
+__pycache__/
+*.pyc

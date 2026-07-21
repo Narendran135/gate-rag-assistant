@@ -1,0 +1,10 @@
+# chromadb is intentionally NOT pinned to 0.5.23: that release depends on
+# chroma-hnswlib==0.7.6, which publishes no Windows wheel past CPython 3.11 and
+# therefore needs a C++ toolchain to build. 1.x ships prebuilt wheels and keeps
+# the same PersistentClient API. See README "Dependency notes".
+chromadb>=1.0,<2.0
+ollama==0.4.4
+pypdf==5.1.0
+streamlit==1.41.1
+python-dotenv==1.0.1
+rich==13.9.4
