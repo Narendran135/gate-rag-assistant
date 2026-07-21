@@ -1,5 +1,7 @@
 """Streamlit UI: upload PDFs, ingest them, ask questions, inspect the cited sources."""
 
+import os
+
 import streamlit as st
 
 import config
@@ -13,11 +15,22 @@ def get_store():
     return VectorStore()
 
 
+def safe_target_path(filename, documents_dir):
+    """Resolve an uploaded filename inside documents_dir, rejecting path traversal."""
+    basename = os.path.basename(filename.replace("\\", "/"))
+    if not basename or basename.startswith("."):
+        raise ValueError(f"unsafe upload filename: {filename!r}")
+    target = (documents_dir / basename).resolve()
+    if target.parent != documents_dir.resolve():
+        raise ValueError(f"unsafe upload filename: {filename!r}")
+    return target
+
+
 def save_uploads(uploaded_files):
     """Write uploaded PDFs into the documents folder and return how many were saved."""
     config.DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
     for uploaded in uploaded_files:
-        (config.DOCUMENTS_DIR / uploaded.name).write_bytes(uploaded.getbuffer())
+        safe_target_path(uploaded.name, config.DOCUMENTS_DIR).write_bytes(uploaded.getbuffer())
     return len(uploaded_files)
 
 
