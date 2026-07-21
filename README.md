@@ -57,7 +57,7 @@ Drop your PDFs into `data/documents/`.
 
 ### Dependency notes
 
-`CLAUDE.md` pins `chromadb==0.5.23`, but that release depends on `chroma-hnswlib==0.7.6`, which
+This project originally targeted `chromadb==0.5.23`, but that release depends on `chroma-hnswlib==0.7.6`, which
 publishes no Windows wheel beyond CPython 3.11 — on Python 3.12+ it tries to compile from source
 and fails without MSVC build tools. `requirements.txt` therefore uses `chromadb>=1.0,<2.0`, which
 ships prebuilt wheels and keeps the identical `PersistentClient` API. Every other dependency is

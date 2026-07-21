@@ -1,5 +1,5 @@
 # Full frozen environment (pip freeze).
-# Note: chromadb is 1.x, not the 0.5.23 named in CLAUDE.md -- 0.5.23 depends on
+# Note: chromadb is 1.x, not the originally targeted 0.5.23 -- 0.5.23 depends on
 # chroma-hnswlib==0.7.6, which has no Windows wheel past CPython 3.11 and needs
 # MSVC to build. 1.x ships wheels and keeps the same PersistentClient API.
 # See README "Dependency notes".

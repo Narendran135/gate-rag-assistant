@@ -6,3 +6,5 @@ vectorstore/
 temp/
 __pycache__/
 *.pyc
+*.log
+CLAUDE.md
